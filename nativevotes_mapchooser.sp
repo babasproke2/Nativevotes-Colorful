@@ -297,22 +297,6 @@ public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int err_max
 
 public void OnAllPluginsLoaded()
 {
-	if (FindPluginByFile("mapchooser.smx") != null)
-	{
-		LogMessage("Unloading mapchooser to prevent conflicts...");
-		ServerCommand("sm plugins unload mapchooser");
-		
-		char oldPath[PLATFORM_MAX_PATH];
-		char newPath[PLATFORM_MAX_PATH];
-		
-		BuildPath(Path_SM, oldPath, sizeof(oldPath), "plugins/mapchooser.smx");
-		BuildPath(Path_SM, newPath, sizeof(newPath), "plugins/disabled/mapchooser.smx");
-		if (RenameFile(newPath, oldPath))
-		{
-			LogMessage("Moving mapchooser to disabled.");
-		}
-	}
-	
 	g_NativeVotes = LibraryExists("nativevotes") && NativeVotes_IsVoteTypeSupported(NativeVotesType_NextLevelMult);
 	g_RestInPawn  = GetExtensionFileStatus("rip.ext") == 1;
 }

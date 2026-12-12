@@ -180,22 +180,6 @@ public void OnPluginEnd()
 
 public void OnAllPluginsLoaded()
 {
-	if (FindPluginByFile("rockthevote.smx") != null)
-	{
-		LogMessage("Unloading rockthevote to prevent conflicts...");
-		ServerCommand("sm plugins unload rockthevote");
-		
-		char oldPath[PLATFORM_MAX_PATH];
-		char newPath[PLATFORM_MAX_PATH];
-		
-		BuildPath(Path_SM, oldPath, sizeof(oldPath), "plugins/rockthevote.smx");
-		BuildPath(Path_SM, newPath, sizeof(newPath), "plugins/disabled/rockthevote.smx");
-		if (RenameFile(newPath, oldPath))
-		{
-			LogMessage("Moving rockthevote to disabled.");
-		}
-	}
-	
 	g_NativeVotes = LibraryExists("nativevotes") && 
 		GetFeatureStatus(FeatureType_Native, "NativeVotes_AreVoteCommandsSupported") == FeatureStatus_Available && 
 		NativeVotes_AreVoteCommandsSupported();

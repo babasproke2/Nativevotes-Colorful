@@ -223,22 +223,6 @@ public void OnPluginEnd()
 
 public void OnAllPluginsLoaded()
 {
-	if (FindPluginByFile("nominations.smx") != null)
-	{
-		LogMessage("Unloading mapchooser to prevent conflicts...");
-		ServerCommand("sm plugins unload nominations");
-		
-		char oldPath[PLATFORM_MAX_PATH];
-		char newPath[PLATFORM_MAX_PATH];
-		
-		BuildPath(Path_SM, oldPath, sizeof(oldPath), "plugins/nominations.smx");
-		BuildPath(Path_SM, newPath, sizeof(newPath), "plugins/disabled/nominations.smx");
-		if (RenameFile(newPath, oldPath))
-		{
-			LogMessage("Moving nominations to disabled.");
-		}
-	}
-	
 	g_NativeVotes = LibraryExists(LIBRARY) && 
 					GetFeatureStatus(FeatureType_Native, "NativeVotes_AreVoteCommandsSupported") == FeatureStatus_Available &&
 					NativeVotes_AreVoteCommandsSupported();

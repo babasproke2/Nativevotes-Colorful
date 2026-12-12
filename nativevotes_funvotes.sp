@@ -140,26 +140,6 @@ public void OnPluginStart()
 
 public void OnAllPluginsLoaded()
 {
-	if (FindPluginByFile("basefunvotes.smx") != null)
-	{
-		SetFailState("This plugin replaces basefuncommands. You cannot run both at once.");
-	}
-	
-	if (FindPluginByFile("funvotes.smx") != null)
-	{
-		LogMessage("Unloading funvotes to prevent conflicts...");
-		ServerCommand("sm plugins unload funvotes");
-		
-		char oldPath[PLATFORM_MAX_PATH], newPath[PLATFORM_MAX_PATH];
-		
-		BuildPath(Path_SM, oldPath, sizeof(oldPath), "plugins/funvotes.smx");
-		BuildPath(Path_SM, newPath, sizeof(newPath), "plugins/disabled/funvotes.smx");
-		if (RenameFile(newPath, oldPath))
-		{
-			LogMessage("Moving funvotes to disabled.");
-		}
-		//SetFailState("This plugin replaces funvotes.  You cannot run both at once.");
-	}
 	/* Account for late loading */
 	Handle topmenu;
 	if (LibraryExists("adminmenu") && ((topmenu = GetAdminTopMenu()) != null))
