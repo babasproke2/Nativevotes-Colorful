@@ -76,6 +76,7 @@ public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int err_max
 {
 	CreateNative("NativeVotes_GetRTVProgress", Native_GetRTVProgress);
 	MarkNativeAsOptional("AdminsDB_GetClientWhitelistLevel");
+	MarkNativeAsOptional("Membership_GetVoteLevel");
 	MarkNativeAsOptional("Filters_GetChatName");
 	MarkNativeAsOptional("WhaleTracker_AreStatsLoaded");
 	MarkNativeAsOptional("WhaleTracker_HasPlaytimeHours");
@@ -539,12 +540,12 @@ public Action CommandListener_TimeLeftChat(int client, const char[] command, int
 
 bool CanUseRequestedSilentRTVWeight(int client, int requestedWeight)
 {
-	if (requestedWeight <= 0 || NativeVotePrefs_IsWhitelisted(client))
+	if (requestedWeight <= 0 || NativeVotePrefs_GetRTVWeight(client) > 1)
 	{
 		return true;
 	}
 
-	CReplyToCommand(client, "[{lightgreen}Rock The Vote\x01] Only whitelisted clients can set a silent RTV value.");
+	CReplyToCommand(client, "[{lightgreen}Rock The Vote\x01] Only whitelisted clients and subscribers can set a silent RTV value.");
 	return false;
 }
 
@@ -1012,7 +1013,10 @@ void RecalculateRTVVoters(int excludedClient = 0)
 		voters++;
 		if (g_Voted[client])
 		{
-			int voteWeight = g_RTVVoteWeight[client] > 0 ? g_RTVVoteWeight[client] : NativeVotePrefs_GetRTVWeight(client);
+			// A stored request cannot retain a bonus after expiry or a downgrade.
+			int maximum = NativeVotePrefs_GetRTVWeight(client);
+			int voteWeight = g_RTVVoteWeight[client];
+			if (voteWeight <= 0 || voteWeight > maximum) voteWeight = maximum;
 			g_RTVVoteWeight[client] = voteWeight;
 			votes += voteWeight;
 		}

@@ -269,6 +269,7 @@ public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int err_max
 	RegPluginLibrary("mapchooser");	
 	MapEval_RegisterNatives();
 	MarkNativeAsOptional("AdminsDB_GetClientWhitelistLevel");
+	MarkNativeAsOptional("Membership_GetVoteLevel");
 	
 	CreateNative("NominateMap", Native_NominateMap);
 	CreateNative("RemoveNominationByMap", Native_RemoveNominationByMap);

@@ -5,6 +5,7 @@
 
 #undef REQUIRE_PLUGIN
 #tryinclude <adminsdb_api>
+#include <membership_votes>
 #define REQUIRE_PLUGIN
 
 #if !defined _adminsdb_api_included
@@ -61,7 +62,7 @@ stock int NativeVotePrefs_GetMapVoteBonus(int client)
 
 stock int NativeVotePrefs_GetClientVoteWeight(int client)
 {
-	int level = NativeVotePrefs_GetClientLevel(client);
+	int level = Membership_EffectiveVoteLevel(client, NativeVotePrefs_GetClientLevel(client));
 	return level > 0 ? 1 + level : 1;
 }
 
